@@ -1,0 +1,17 @@
+[Unit]
+Description=Secret-santa server
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=santa
+WorkingDirectory=/opt/santa/
+ExecStart=/opt/santa/secret-santa
+Restart=on-failure
+RestartSec=5
+
+EnvironmentFile=/opt/santa/.env
+
+[Install]
+WantedBy=multi-user.target

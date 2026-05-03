@@ -1,0 +1,1483 @@
+definitions:
+  secret-santa_internal_pkg_types.ErrorResponse:
+    properties:
+      app_error_code:
+        type: string
+      message:
+        type: string
+    type: object
+  secret-santa_internal_pkg_types.EventDomain:
+    properties:
+      capacity:
+        type: integer
+      description:
+        type: string
+      id:
+        type: integer
+      members:
+        description: Все участники события
+        items:
+          $ref: '#/definitions/secret-santa_internal_pkg_types.EventMemberDomain'
+        type: array
+      members_count:
+        type: integer
+      name:
+        type: string
+      region_pairs:
+        description: Полная информация о составленных парах регионов, включая пары
+          участников зависящих от пары региона
+        items:
+          $ref: '#/definitions/secret-santa_internal_pkg_types.EventRegionPairDomain'
+        type: array
+      status:
+        type: integer
+      status_label:
+        type: string
+    type: object
+  secret-santa_internal_pkg_types.EventMemberDomain:
+    properties:
+      description:
+        type: string
+      id:
+        type: integer
+      status:
+        type: integer
+      status_label:
+        type: string
+      user:
+        $ref: '#/definitions/secret-santa_internal_pkg_types.UserDomain'
+    type: object
+  secret-santa_internal_pkg_types.EventMemberInPairDomain:
+    properties:
+      id:
+        type: integer
+      region:
+        $ref: '#/definitions/secret-santa_internal_pkg_types.RegionDomain'
+      status:
+        type: integer
+      status_label:
+        type: string
+      user_id:
+        type: integer
+      user_name:
+        type: string
+    type: object
+  secret-santa_internal_pkg_types.EventMemberPairDomain:
+    properties:
+      id:
+        type: integer
+      member_giver:
+        $ref: '#/definitions/secret-santa_internal_pkg_types.EventMemberInPairDomain'
+      member_receiver:
+        $ref: '#/definitions/secret-santa_internal_pkg_types.EventMemberInPairDomain'
+      reports:
+        items:
+          $ref: '#/definitions/secret-santa_internal_pkg_types.GiftReportDomain'
+        type: array
+      status:
+        type: integer
+      status_label:
+        type: string
+    type: object
+  secret-santa_internal_pkg_types.EventMemberShortDomain:
+    properties:
+      description:
+        type: string
+      id:
+        type: integer
+      status:
+        type: integer
+      status_label:
+        type: string
+    type: object
+  secret-santa_internal_pkg_types.EventPublicDomain:
+    properties:
+      capacity:
+        type: integer
+      description:
+        type: string
+      id:
+        type: integer
+      members_count:
+        type: integer
+      name:
+        type: string
+      region_pairs:
+        description: Публичная информация о составленных парах регионов для события
+        items:
+          $ref: '#/definitions/secret-santa_internal_pkg_types.EventRegionPairPublicDomain'
+        type: array
+      status:
+        type: integer
+      status_label:
+        type: string
+    type: object
+  secret-santa_internal_pkg_types.EventRegionPairDomain:
+    properties:
+      budget:
+        type: integer
+      id:
+        type: integer
+      member_pairs:
+        description: Пары участников этой пары регионов
+        items:
+          $ref: '#/definitions/secret-santa_internal_pkg_types.EventMemberPairDomain'
+        type: array
+      region_giver:
+        $ref: '#/definitions/secret-santa_internal_pkg_types.RegionDomain'
+      region_receiver:
+        $ref: '#/definitions/secret-santa_internal_pkg_types.RegionDomain'
+    type: object
+  secret-santa_internal_pkg_types.EventRegionPairPublicDomain:
+    properties:
+      budget:
+        type: integer
+      id:
+        type: integer
+      region_giver:
+        $ref: '#/definitions/secret-santa_internal_pkg_types.RegionDomain'
+      region_receiver:
+        $ref: '#/definitions/secret-santa_internal_pkg_types.RegionDomain'
+    type: object
+  secret-santa_internal_pkg_types.EventShortDomain:
+    properties:
+      capacity:
+        type: integer
+      description:
+        type: string
+      id:
+        type: integer
+      members_count:
+        type: integer
+      name:
+        type: string
+      status:
+        type: integer
+      status_label:
+        type: string
+    type: object
+  secret-santa_internal_pkg_types.GiftReportDomain:
+    properties:
+      game_name:
+        type: string
+      gift_image_path:
+        type: string
+      gift_type:
+        type: integer
+      gift_type_label:
+        type: string
+      id:
+        type: integer
+      status:
+        type: integer
+      status_label:
+        type: string
+    type: object
+  secret-santa_internal_pkg_types.GrandPairDomain:
+    properties:
+      id:
+        type: integer
+      reports:
+        items:
+          $ref: '#/definitions/secret-santa_internal_pkg_types.GrandReportDomain'
+        type: array
+      status:
+        type: integer
+      status_label:
+        type: string
+    type: object
+  secret-santa_internal_pkg_types.GrandReportDomain:
+    properties:
+      gift_type:
+        type: integer
+      gift_type_label:
+        type: string
+      id:
+        type: integer
+      status:
+        type: integer
+      status_label:
+        type: string
+    type: object
+  secret-santa_internal_pkg_types.ListResponse-secret-santa_internal_pkg_types_EventShortDomain:
+    properties:
+      list:
+        items:
+          $ref: '#/definitions/secret-santa_internal_pkg_types.EventShortDomain'
+        type: array
+      pagination:
+        $ref: '#/definitions/secret-santa_internal_pkg_types.Pagination'
+    type: object
+  secret-santa_internal_pkg_types.ListResponse-secret-santa_internal_pkg_types_RegionDomain:
+    properties:
+      list:
+        items:
+          $ref: '#/definitions/secret-santa_internal_pkg_types.RegionDomain'
+        type: array
+      pagination:
+        $ref: '#/definitions/secret-santa_internal_pkg_types.Pagination'
+    type: object
+  secret-santa_internal_pkg_types.ListResponse-secret-santa_internal_pkg_types_UserStaffDomain:
+    properties:
+      list:
+        items:
+          $ref: '#/definitions/secret-santa_internal_pkg_types.UserStaffDomain'
+        type: array
+      pagination:
+        $ref: '#/definitions/secret-santa_internal_pkg_types.Pagination'
+    type: object
+  secret-santa_internal_pkg_types.Pagination:
+    properties:
+      current_page:
+        type: integer
+      size:
+        type: integer
+      total_pages:
+        type: number
+    type: object
+  secret-santa_internal_pkg_types.ParticipationDomain:
+    properties:
+      grand:
+        $ref: '#/definitions/secret-santa_internal_pkg_types.UserGrandDomain'
+      grand_pair:
+        $ref: '#/definitions/secret-santa_internal_pkg_types.GrandPairDomain'
+      member:
+        $ref: '#/definitions/secret-santa_internal_pkg_types.EventMemberShortDomain'
+      santa_pair:
+        $ref: '#/definitions/secret-santa_internal_pkg_types.SantaPairDomain'
+    type: object
+  secret-santa_internal_pkg_types.RegionDomain:
+    properties:
+      currency:
+        type: string
+      description:
+        type: string
+      id:
+        type: integer
+      name:
+        type: string
+    type: object
+  secret-santa_internal_pkg_types.SantaPairDomain:
+    properties:
+      budget:
+        type: integer
+      id:
+        type: integer
+      reports:
+        items:
+          $ref: '#/definitions/secret-santa_internal_pkg_types.GiftReportDomain'
+        type: array
+      status:
+        type: integer
+      status_label:
+        type: string
+    type: object
+  secret-santa_internal_pkg_types.StandardResponse-secret-santa_internal_pkg_types_EventDomain:
+    properties:
+      details:
+        $ref: '#/definitions/secret-santa_internal_pkg_types.EventDomain'
+      message:
+        type: string
+    type: object
+  secret-santa_internal_pkg_types.StandardResponse-secret-santa_internal_pkg_types_EventMemberDomain:
+    properties:
+      details:
+        $ref: '#/definitions/secret-santa_internal_pkg_types.EventMemberDomain'
+      message:
+        type: string
+    type: object
+  secret-santa_internal_pkg_types.StandardResponse-secret-santa_internal_pkg_types_EventRegionPairPublicDomain:
+    properties:
+      details:
+        $ref: '#/definitions/secret-santa_internal_pkg_types.EventRegionPairPublicDomain'
+      message:
+        type: string
+    type: object
+  secret-santa_internal_pkg_types.StandardResponse-secret-santa_internal_pkg_types_EventShortDomain:
+    properties:
+      details:
+        $ref: '#/definitions/secret-santa_internal_pkg_types.EventShortDomain'
+      message:
+        type: string
+    type: object
+  secret-santa_internal_pkg_types.StandardResponse-secret-santa_internal_pkg_types_GiftReportDomain:
+    properties:
+      details:
+        $ref: '#/definitions/secret-santa_internal_pkg_types.GiftReportDomain'
+      message:
+        type: string
+    type: object
+  secret-santa_internal_pkg_types.StandardResponse-secret-santa_internal_pkg_types_RegionDomain:
+    properties:
+      details:
+        $ref: '#/definitions/secret-santa_internal_pkg_types.RegionDomain'
+      message:
+        type: string
+    type: object
+  secret-santa_internal_pkg_types.StandardResponse-secret-santa_internal_pkg_types_UserSelfDomain:
+    properties:
+      details:
+        $ref: '#/definitions/secret-santa_internal_pkg_types.UserSelfDomain'
+      message:
+        type: string
+    type: object
+  secret-santa_internal_pkg_types.StandardResponse-secret-santa_internal_pkg_types_UserStaffDomain:
+    properties:
+      details:
+        $ref: '#/definitions/secret-santa_internal_pkg_types.UserStaffDomain'
+      message:
+        type: string
+    type: object
+  secret-santa_internal_pkg_types.StandardResponse-string:
+    properties:
+      details:
+        type: string
+      message:
+        type: string
+    type: object
+  secret-santa_internal_pkg_types.UserDomain:
+    properties:
+      id:
+        type: integer
+      name:
+        type: string
+      region:
+        $ref: '#/definitions/secret-santa_internal_pkg_types.RegionDomain'
+      role:
+        type: integer
+      role_label:
+        type: string
+      steam_link:
+        type: string
+      telegram:
+        type: boolean
+      wishes:
+        type: string
+    type: object
+  secret-santa_internal_pkg_types.UserGrandDomain:
+    properties:
+      region:
+        $ref: '#/definitions/secret-santa_internal_pkg_types.RegionDomain'
+      status:
+        type: integer
+      status_label:
+        type: string
+      steam_link:
+        description: Id          uint         `json:"id"`
+        type: string
+      wishes:
+        type: string
+    type: object
+  secret-santa_internal_pkg_types.UserSantaDomain:
+    properties:
+      event_id:
+        type: integer
+      participations:
+        items:
+          $ref: '#/definitions/secret-santa_internal_pkg_types.ParticipationDomain'
+        type: array
+      user:
+        $ref: '#/definitions/secret-santa_internal_pkg_types.UserDomain'
+    type: object
+  secret-santa_internal_pkg_types.UserSelfDomain:
+    properties:
+      email:
+        type: string
+      id:
+        type: integer
+      login:
+        type: string
+      name:
+        type: string
+      region:
+        $ref: '#/definitions/secret-santa_internal_pkg_types.RegionDomain'
+      role:
+        type: integer
+      role_label:
+        type: string
+      steam_link:
+        type: string
+      telegram:
+        type: boolean
+      wishes:
+        type: string
+    type: object
+  secret-santa_internal_pkg_types.UserStaffDomain:
+    properties:
+      id:
+        type: integer
+      name:
+        type: string
+      region:
+        $ref: '#/definitions/secret-santa_internal_pkg_types.RegionDomain'
+      role:
+        type: integer
+      role_label:
+        type: string
+      steam_link:
+        type: string
+      telegram:
+        type: boolean
+      wishes:
+        type: string
+    type: object
+info:
+  contact: {}
+  title: Сервер управления Тайный Санта ДТФ
+paths:
+  /events:
+    get:
+      consumes:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/secret-santa_internal_pkg_types.ListResponse-secret-santa_internal_pkg_types_EventShortDomain'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/secret-santa_internal_pkg_types.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/secret-santa_internal_pkg_types.ErrorResponse'
+      summary: '- Получение списка событий'
+      tags:
+      - event
+    post:
+      consumes:
+      - application/json
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/secret-santa_internal_pkg_types.StandardResponse-secret-santa_internal_pkg_types_EventShortDomain'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/secret-santa_internal_pkg_types.ErrorResponse'
+        "409":
+          description: Conflict
+          schema:
+            $ref: '#/definitions/secret-santa_internal_pkg_types.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/secret-santa_internal_pkg_types.ErrorResponse'
+      summary: '- Создание события'
+      tags:
+      - event
+  /events/{id}:
+    delete:
+      consumes:
+      - application/json
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/secret-santa_internal_pkg_types.StandardResponse-string'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/secret-santa_internal_pkg_types.ErrorResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/secret-santa_internal_pkg_types.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/secret-santa_internal_pkg_types.ErrorResponse'
+      summary: '- Обновление события'
+      tags:
+      - event
+    get:
+      consumes:
+      - application/json
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/secret-santa_internal_pkg_types.EventDomain'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/secret-santa_internal_pkg_types.ErrorResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/secret-santa_internal_pkg_types.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/secret-santa_internal_pkg_types.ErrorResponse'
+      summary: '- Получение события по id'
+      tags:
+      - event
+    post:
+      consumes:
+      - application/json
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/secret-santa_internal_pkg_types.StandardResponse-secret-santa_internal_pkg_types_EventDomain'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/secret-santa_internal_pkg_types.ErrorResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/secret-santa_internal_pkg_types.ErrorResponse'
+        "409":
+          description: Conflict
+          schema:
+            $ref: '#/definitions/secret-santa_internal_pkg_types.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/secret-santa_internal_pkg_types.ErrorResponse'
+      summary: '- Обновление события'
+      tags:
+      - event
+  /events/{id}/processing:
+    post:
+      consumes:
+      - application/json
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/secret-santa_internal_pkg_types.StandardResponse-secret-santa_internal_pkg_types_EventDomain'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/secret-santa_internal_pkg_types.ErrorResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/secret-santa_internal_pkg_types.ErrorResponse'
+        "409":
+          description: Conflict
+          schema:
+            $ref: '#/definitions/secret-santa_internal_pkg_types.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/secret-santa_internal_pkg_types.ErrorResponse'
+      summary: '- Закрытие регистрации и начало обработки события'
+      tags:
+      - event
+  /events/{id}/region:
+    post:
+      consumes:
+      - application/json
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/secret-santa_internal_pkg_types.StandardResponse-secret-santa_internal_pkg_types_EventRegionPairPublicDomain'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/secret-santa_internal_pkg_types.ErrorResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/secret-santa_internal_pkg_types.ErrorResponse'
+        "409":
+          description: Conflict
+          schema:
+            $ref: '#/definitions/secret-santa_internal_pkg_types.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/secret-santa_internal_pkg_types.ErrorResponse'
+      summary: '- Создание пары регионов события'
+      tags:
+      - region_pair
+  /events/{id}/region/{region_pair_id}:
+    delete:
+      consumes:
+      - application/json
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/secret-santa_internal_pkg_types.StandardResponse-string'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/secret-santa_internal_pkg_types.ErrorResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/secret-santa_internal_pkg_types.ErrorResponse'
+        "409":
+          description: Conflict
+          schema:
+            $ref: '#/definitions/secret-santa_internal_pkg_types.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/secret-santa_internal_pkg_types.ErrorResponse'
+      summary: '- Удаление пары регионов события'
+      tags:
+      - region_pair
+    post:
+      consumes:
+      - application/json
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/secret-santa_internal_pkg_types.StandardResponse-secret-santa_internal_pkg_types_EventRegionPairPublicDomain'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/secret-santa_internal_pkg_types.ErrorResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/secret-santa_internal_pkg_types.ErrorResponse'
+        "409":
+          description: Conflict
+          schema:
+            $ref: '#/definitions/secret-santa_internal_pkg_types.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/secret-santa_internal_pkg_types.ErrorResponse'
+      summary: '- Обновление пары регионов события'
+      tags:
+      - region_pair
+  /events/{id}/registration:
+    post:
+      consumes:
+      - application/json
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/secret-santa_internal_pkg_types.StandardResponse-secret-santa_internal_pkg_types_EventDomain'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/secret-santa_internal_pkg_types.ErrorResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/secret-santa_internal_pkg_types.ErrorResponse'
+        "409":
+          description: Conflict
+          schema:
+            $ref: '#/definitions/secret-santa_internal_pkg_types.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/secret-santa_internal_pkg_types.ErrorResponse'
+      summary: '- Открытие регистрации события'
+      tags:
+      - event
+  /events/{id}/reset:
+    post:
+      consumes:
+      - application/json
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/secret-santa_internal_pkg_types.StandardResponse-secret-santa_internal_pkg_types_EventDomain'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/secret-santa_internal_pkg_types.ErrorResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/secret-santa_internal_pkg_types.ErrorResponse'
+        "409":
+          description: Conflict
+          schema:
+            $ref: '#/definitions/secret-santa_internal_pkg_types.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/secret-santa_internal_pkg_types.ErrorResponse'
+      summary: '- Сброс статус события'
+      tags:
+      - event
+  /events/{id}/start:
+    post:
+      consumes:
+      - application/json
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/secret-santa_internal_pkg_types.StandardResponse-secret-santa_internal_pkg_types_EventDomain'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/secret-santa_internal_pkg_types.ErrorResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/secret-santa_internal_pkg_types.ErrorResponse'
+        "409":
+          description: Conflict
+          schema:
+            $ref: '#/definitions/secret-santa_internal_pkg_types.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/secret-santa_internal_pkg_types.ErrorResponse'
+      summary: '- Запуск события'
+      tags:
+      - event
+  /events/{id}/stop:
+    post:
+      consumes:
+      - application/json
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/secret-santa_internal_pkg_types.StandardResponse-secret-santa_internal_pkg_types_EventDomain'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/secret-santa_internal_pkg_types.ErrorResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/secret-santa_internal_pkg_types.ErrorResponse'
+        "409":
+          description: Conflict
+          schema:
+            $ref: '#/definitions/secret-santa_internal_pkg_types.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/secret-santa_internal_pkg_types.ErrorResponse'
+      summary: '- Завершение события'
+      tags:
+      - event
+  /events/active:
+    get:
+      consumes:
+      - application/json
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/secret-santa_internal_pkg_types.EventPublicDomain'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/secret-santa_internal_pkg_types.ErrorResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/secret-santa_internal_pkg_types.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/secret-santa_internal_pkg_types.ErrorResponse'
+      summary: '- Получение активного события'
+      tags:
+      - event
+  /events/active/me:
+    get:
+      consumes:
+      - application/json
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/secret-santa_internal_pkg_types.UserSantaDomain'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/secret-santa_internal_pkg_types.ErrorResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/secret-santa_internal_pkg_types.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/secret-santa_internal_pkg_types.ErrorResponse'
+      summary: '- Получение текущего пользователя как участника активного события'
+      tags:
+      - user
+  /events/join:
+    post:
+      consumes:
+      - application/json
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/secret-santa_internal_pkg_types.StandardResponse-secret-santa_internal_pkg_types_EventMemberDomain'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/secret-santa_internal_pkg_types.ErrorResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/secret-santa_internal_pkg_types.ErrorResponse'
+        "409":
+          description: Conflict
+          schema:
+            $ref: '#/definitions/secret-santa_internal_pkg_types.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/secret-santa_internal_pkg_types.ErrorResponse'
+      summary: '- Подача заявки на участие в событии'
+      tags:
+      - member
+  /events/member/:member_id:
+    post:
+      consumes:
+      - application/json
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/secret-santa_internal_pkg_types.StandardResponse-secret-santa_internal_pkg_types_EventMemberDomain'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/secret-santa_internal_pkg_types.ErrorResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/secret-santa_internal_pkg_types.ErrorResponse'
+        "409":
+          description: Conflict
+          schema:
+            $ref: '#/definitions/secret-santa_internal_pkg_types.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/secret-santa_internal_pkg_types.ErrorResponse'
+      summary: '- Установить доступ участнику в событии'
+      tags:
+      - member
+  /events/member/:member_id/handled:
+    post:
+      consumes:
+      - application/json
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/secret-santa_internal_pkg_types.StandardResponse-secret-santa_internal_pkg_types_EventMemberDomain'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/secret-santa_internal_pkg_types.ErrorResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/secret-santa_internal_pkg_types.ErrorResponse'
+        "409":
+          description: Conflict
+          schema:
+            $ref: '#/definitions/secret-santa_internal_pkg_types.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/secret-santa_internal_pkg_types.ErrorResponse'
+      summary: '- Установить участнику статус обработанного в событии'
+      tags:
+      - member
+  /events/pair/:member_pair_id/confirm:
+    post:
+      consumes:
+      - application/json
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/secret-santa_internal_pkg_types.StandardResponse-string'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/secret-santa_internal_pkg_types.ErrorResponse'
+        "403":
+          description: Forbidden
+          schema:
+            $ref: '#/definitions/secret-santa_internal_pkg_types.ErrorResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/secret-santa_internal_pkg_types.ErrorResponse'
+        "409":
+          description: Conflict
+          schema:
+            $ref: '#/definitions/secret-santa_internal_pkg_types.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/secret-santa_internal_pkg_types.ErrorResponse'
+      summary: '- Подтвердить получение подарков'
+      tags:
+      - member
+  /events/report:
+    post:
+      consumes:
+      - multipart/form-data
+      parameters:
+      - description: Название игры
+        in: formData
+        name: game_name
+        required: true
+        type: string
+      - description: Тип подарка (0 - Steam, 1 - Key, 2 - другое)
+        in: formData
+        name: gift_type
+        required: true
+        type: integer
+      - description: Изображение подарка
+        in: formData
+        name: gift_image
+        required: true
+        type: file
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/secret-santa_internal_pkg_types.StandardResponse-secret-santa_internal_pkg_types_GiftReportDomain'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/secret-santa_internal_pkg_types.ErrorResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/secret-santa_internal_pkg_types.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/secret-santa_internal_pkg_types.ErrorResponse'
+      summary: Создать отчет дарения
+      tags:
+      - member
+  /events/report/{report_id}/image:
+    get:
+      parameters:
+      - description: ID отчета
+        in: path
+        name: report_id
+        required: true
+        type: integer
+      produces:
+      - application/octet-stream
+      responses:
+        "200":
+          description: OK
+          schema:
+            type: file
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/secret-santa_internal_pkg_types.ErrorResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/secret-santa_internal_pkg_types.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/secret-santa_internal_pkg_types.ErrorResponse'
+      summary: Получить изображение из отчета дарения
+      tags:
+      - member
+  /events/shuffle:
+    post:
+      consumes:
+      - application/json
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/secret-santa_internal_pkg_types.StandardResponse-secret-santa_internal_pkg_types_EventDomain'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/secret-santa_internal_pkg_types.ErrorResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/secret-santa_internal_pkg_types.ErrorResponse'
+        "409":
+          description: Conflict
+          schema:
+            $ref: '#/definitions/secret-santa_internal_pkg_types.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/secret-santa_internal_pkg_types.ErrorResponse'
+      summary: '- Тасовка участников события'
+      tags:
+      - event
+  /login:
+    post:
+      consumes:
+      - application/json
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/secret-santa_internal_pkg_types.StandardResponse-secret-santa_internal_pkg_types_UserSelfDomain'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/secret-santa_internal_pkg_types.ErrorResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/secret-santa_internal_pkg_types.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/secret-santa_internal_pkg_types.ErrorResponse'
+      summary: '- Аутентификация пользователя'
+      tags:
+      - user
+  /regions:
+    get:
+      consumes:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/secret-santa_internal_pkg_types.ListResponse-secret-santa_internal_pkg_types_RegionDomain'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/secret-santa_internal_pkg_types.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/secret-santa_internal_pkg_types.ErrorResponse'
+      summary: '- Получение списка регионов'
+      tags:
+      - region
+    post:
+      consumes:
+      - application/json
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/secret-santa_internal_pkg_types.StandardResponse-secret-santa_internal_pkg_types_RegionDomain'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/secret-santa_internal_pkg_types.ErrorResponse'
+        "409":
+          description: Conflict
+          schema:
+            $ref: '#/definitions/secret-santa_internal_pkg_types.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/secret-santa_internal_pkg_types.ErrorResponse'
+      summary: '- Создание региона'
+      tags:
+      - region
+  /regions/{id}:
+    delete:
+      consumes:
+      - application/json
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/secret-santa_internal_pkg_types.StandardResponse-string'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/secret-santa_internal_pkg_types.ErrorResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/secret-santa_internal_pkg_types.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/secret-santa_internal_pkg_types.ErrorResponse'
+      summary: '- Удаление региона'
+      tags:
+      - region
+    get:
+      consumes:
+      - application/json
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/secret-santa_internal_pkg_types.RegionDomain'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/secret-santa_internal_pkg_types.ErrorResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/secret-santa_internal_pkg_types.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/secret-santa_internal_pkg_types.ErrorResponse'
+      summary: '- Получение региона по id'
+      tags:
+      - region
+    post:
+      consumes:
+      - application/json
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/secret-santa_internal_pkg_types.StandardResponse-secret-santa_internal_pkg_types_RegionDomain'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/secret-santa_internal_pkg_types.ErrorResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/secret-santa_internal_pkg_types.ErrorResponse'
+        "409":
+          description: Conflict
+          schema:
+            $ref: '#/definitions/secret-santa_internal_pkg_types.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/secret-santa_internal_pkg_types.ErrorResponse'
+      summary: '- Обновление региона'
+      tags:
+      - region
+  /registration:
+    post:
+      consumes:
+      - application/json
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/secret-santa_internal_pkg_types.StandardResponse-string'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/secret-santa_internal_pkg_types.ErrorResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/secret-santa_internal_pkg_types.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/secret-santa_internal_pkg_types.ErrorResponse'
+      summary: '- Регистрация пользователя'
+      tags:
+      - user
+  /user/{id}/role:
+    post:
+      consumes:
+      - application/json
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/secret-santa_internal_pkg_types.StandardResponse-secret-santa_internal_pkg_types_UserStaffDomain'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/secret-santa_internal_pkg_types.ErrorResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/secret-santa_internal_pkg_types.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/secret-santa_internal_pkg_types.ErrorResponse'
+      summary: '- Обновление роли пользователя админом'
+      tags:
+      - user
+  /user/password:
+    post:
+      consumes:
+      - application/json
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/secret-santa_internal_pkg_types.StandardResponse-secret-santa_internal_pkg_types_UserSelfDomain'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/secret-santa_internal_pkg_types.ErrorResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/secret-santa_internal_pkg_types.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/secret-santa_internal_pkg_types.ErrorResponse'
+      summary: '- Обновление пароля пользователя'
+      tags:
+      - user
+  /user/profile:
+    post:
+      consumes:
+      - application/json
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/secret-santa_internal_pkg_types.StandardResponse-secret-santa_internal_pkg_types_UserSelfDomain'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/secret-santa_internal_pkg_types.ErrorResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/secret-santa_internal_pkg_types.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/secret-santa_internal_pkg_types.ErrorResponse'
+      summary: '- Обновление профиля пользователя'
+      tags:
+      - user
+  /user/steam:
+    post:
+      consumes:
+      - application/json
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/secret-santa_internal_pkg_types.StandardResponse-secret-santa_internal_pkg_types_UserSelfDomain'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/secret-santa_internal_pkg_types.ErrorResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/secret-santa_internal_pkg_types.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/secret-santa_internal_pkg_types.ErrorResponse'
+      summary: '- Подключение steam пользователя'
+      tags:
+      - user
+  /user/tg:
+    post:
+      consumes:
+      - application/json
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/secret-santa_internal_pkg_types.StandardResponse-secret-santa_internal_pkg_types_UserSelfDomain'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/secret-santa_internal_pkg_types.ErrorResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/secret-santa_internal_pkg_types.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/secret-santa_internal_pkg_types.ErrorResponse'
+      summary: '- Callback функция подключение телеграм пользователя'
+      tags:
+      - user
+  /user/tg/remove:
+    post:
+      consumes:
+      - application/json
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/secret-santa_internal_pkg_types.StandardResponse-secret-santa_internal_pkg_types_UserSelfDomain'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/secret-santa_internal_pkg_types.ErrorResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/secret-santa_internal_pkg_types.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/secret-santa_internal_pkg_types.ErrorResponse'
+      summary: '- Функция отвязки телеграм пользователя'
+      tags:
+      - user
+  /users:
+    get:
+      consumes:
+      - application/json
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/secret-santa_internal_pkg_types.ListResponse-secret-santa_internal_pkg_types_UserStaffDomain'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/secret-santa_internal_pkg_types.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/secret-santa_internal_pkg_types.ErrorResponse'
+      summary: '- Получение списка пользователей'
+      tags:
+      - user
+  /users/{id}:
+    get:
+      consumes:
+      - application/json
+      parameters:
+      - description: ID пользователя
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/secret-santa_internal_pkg_types.UserStaffDomain'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/secret-santa_internal_pkg_types.ErrorResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/secret-santa_internal_pkg_types.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/secret-santa_internal_pkg_types.ErrorResponse'
+      summary: '- Получение пользователя по id'
+      tags:
+      - user
+  /users/me:
+    get:
+      consumes:
+      - application/json
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/secret-santa_internal_pkg_types.UserSelfDomain'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/secret-santa_internal_pkg_types.ErrorResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/secret-santa_internal_pkg_types.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/secret-santa_internal_pkg_types.ErrorResponse'
+      summary: '- Получение текущего пользователя'
+      tags:
+      - user
+swagger: "2.0"

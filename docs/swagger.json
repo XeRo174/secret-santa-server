@@ -1,0 +1,2273 @@
+{
+    "swagger": "2.0",
+    "info": {
+        "title": "Сервер управления Тайный Санта ДТФ",
+        "contact": {}
+    },
+    "paths": {
+        "/events": {
+            "get": {
+                "consumes": [
+                    "application/json"
+                ],
+                "tags": [
+                    "event"
+                ],
+                "summary": "- Получение списка событий",
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/secret-santa_internal_pkg_types.ListResponse-secret-santa_internal_pkg_types_EventShortDomain"
+                        }
+                    },
+                    "400": {
+                        "description": "Bad Request",
+                        "schema": {
+                            "$ref": "#/definitions/secret-santa_internal_pkg_types.ErrorResponse"
+                        }
+                    },
+                    "500": {
+                        "description": "Internal Server Error",
+                        "schema": {
+                            "$ref": "#/definitions/secret-santa_internal_pkg_types.ErrorResponse"
+                        }
+                    }
+                }
+            },
+            "post": {
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "event"
+                ],
+                "summary": "- Создание события",
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/secret-santa_internal_pkg_types.StandardResponse-secret-santa_internal_pkg_types_EventShortDomain"
+                        }
+                    },
+                    "400": {
+                        "description": "Bad Request",
+                        "schema": {
+                            "$ref": "#/definitions/secret-santa_internal_pkg_types.ErrorResponse"
+                        }
+                    },
+                    "409": {
+                        "description": "Conflict",
+                        "schema": {
+                            "$ref": "#/definitions/secret-santa_internal_pkg_types.ErrorResponse"
+                        }
+                    },
+                    "500": {
+                        "description": "Internal Server Error",
+                        "schema": {
+                            "$ref": "#/definitions/secret-santa_internal_pkg_types.ErrorResponse"
+                        }
+                    }
+                }
+            }
+        },
+        "/events/active": {
+            "get": {
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "event"
+                ],
+                "summary": "- Получение активного события",
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/secret-santa_internal_pkg_types.EventPublicDomain"
+                        }
+                    },
+                    "400": {
+                        "description": "Bad Request",
+                        "schema": {
+                            "$ref": "#/definitions/secret-santa_internal_pkg_types.ErrorResponse"
+                        }
+                    },
+                    "404": {
+                        "description": "Not Found",
+                        "schema": {
+                            "$ref": "#/definitions/secret-santa_internal_pkg_types.ErrorResponse"
+                        }
+                    },
+                    "500": {
+                        "description": "Internal Server Error",
+                        "schema": {
+                            "$ref": "#/definitions/secret-santa_internal_pkg_types.ErrorResponse"
+                        }
+                    }
+                }
+            }
+        },
+        "/events/active/me": {
+            "get": {
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "user"
+                ],
+                "summary": "- Получение текущего пользователя как участника активного события",
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/secret-santa_internal_pkg_types.UserSantaDomain"
+                        }
+                    },
+                    "400": {
+                        "description": "Bad Request",
+                        "schema": {
+                            "$ref": "#/definitions/secret-santa_internal_pkg_types.ErrorResponse"
+                        }
+                    },
+                    "404": {
+                        "description": "Not Found",
+                        "schema": {
+                            "$ref": "#/definitions/secret-santa_internal_pkg_types.ErrorResponse"
+                        }
+                    },
+                    "500": {
+                        "description": "Internal Server Error",
+                        "schema": {
+                            "$ref": "#/definitions/secret-santa_internal_pkg_types.ErrorResponse"
+                        }
+                    }
+                }
+            }
+        },
+        "/events/join": {
+            "post": {
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "member"
+                ],
+                "summary": "- Подача заявки на участие в событии",
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/secret-santa_internal_pkg_types.StandardResponse-secret-santa_internal_pkg_types_EventMemberDomain"
+                        }
+                    },
+                    "400": {
+                        "description": "Bad Request",
+                        "schema": {
+                            "$ref": "#/definitions/secret-santa_internal_pkg_types.ErrorResponse"
+                        }
+                    },
+                    "404": {
+                        "description": "Not Found",
+                        "schema": {
+                            "$ref": "#/definitions/secret-santa_internal_pkg_types.ErrorResponse"
+                        }
+                    },
+                    "409": {
+                        "description": "Conflict",
+                        "schema": {
+                            "$ref": "#/definitions/secret-santa_internal_pkg_types.ErrorResponse"
+                        }
+                    },
+                    "500": {
+                        "description": "Internal Server Error",
+                        "schema": {
+                            "$ref": "#/definitions/secret-santa_internal_pkg_types.ErrorResponse"
+                        }
+                    }
+                }
+            }
+        },
+        "/events/member/:member_id": {
+            "post": {
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "member"
+                ],
+                "summary": "- Установить доступ участнику в событии",
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/secret-santa_internal_pkg_types.StandardResponse-secret-santa_internal_pkg_types_EventMemberDomain"
+                        }
+                    },
+                    "400": {
+                        "description": "Bad Request",
+                        "schema": {
+                            "$ref": "#/definitions/secret-santa_internal_pkg_types.ErrorResponse"
+                        }
+                    },
+                    "404": {
+                        "description": "Not Found",
+                        "schema": {
+                            "$ref": "#/definitions/secret-santa_internal_pkg_types.ErrorResponse"
+                        }
+                    },
+                    "409": {
+                        "description": "Conflict",
+                        "schema": {
+                            "$ref": "#/definitions/secret-santa_internal_pkg_types.ErrorResponse"
+                        }
+                    },
+                    "500": {
+                        "description": "Internal Server Error",
+                        "schema": {
+                            "$ref": "#/definitions/secret-santa_internal_pkg_types.ErrorResponse"
+                        }
+                    }
+                }
+            }
+        },
+        "/events/member/:member_id/handled": {
+            "post": {
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "member"
+                ],
+                "summary": "- Установить участнику статус обработанного в событии",
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/secret-santa_internal_pkg_types.StandardResponse-secret-santa_internal_pkg_types_EventMemberDomain"
+                        }
+                    },
+                    "400": {
+                        "description": "Bad Request",
+                        "schema": {
+                            "$ref": "#/definitions/secret-santa_internal_pkg_types.ErrorResponse"
+                        }
+                    },
+                    "404": {
+                        "description": "Not Found",
+                        "schema": {
+                            "$ref": "#/definitions/secret-santa_internal_pkg_types.ErrorResponse"
+                        }
+                    },
+                    "409": {
+                        "description": "Conflict",
+                        "schema": {
+                            "$ref": "#/definitions/secret-santa_internal_pkg_types.ErrorResponse"
+                        }
+                    },
+                    "500": {
+                        "description": "Internal Server Error",
+                        "schema": {
+                            "$ref": "#/definitions/secret-santa_internal_pkg_types.ErrorResponse"
+                        }
+                    }
+                }
+            }
+        },
+        "/events/pair/:member_pair_id/confirm": {
+            "post": {
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "member"
+                ],
+                "summary": "- Подтвердить получение подарков",
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/secret-santa_internal_pkg_types.StandardResponse-string"
+                        }
+                    },
+                    "400": {
+                        "description": "Bad Request",
+                        "schema": {
+                            "$ref": "#/definitions/secret-santa_internal_pkg_types.ErrorResponse"
+                        }
+                    },
+                    "403": {
+                        "description": "Forbidden",
+                        "schema": {
+                            "$ref": "#/definitions/secret-santa_internal_pkg_types.ErrorResponse"
+                        }
+                    },
+                    "404": {
+                        "description": "Not Found",
+                        "schema": {
+                            "$ref": "#/definitions/secret-santa_internal_pkg_types.ErrorResponse"
+                        }
+                    },
+                    "409": {
+                        "description": "Conflict",
+                        "schema": {
+                            "$ref": "#/definitions/secret-santa_internal_pkg_types.ErrorResponse"
+                        }
+                    },
+                    "500": {
+                        "description": "Internal Server Error",
+                        "schema": {
+                            "$ref": "#/definitions/secret-santa_internal_pkg_types.ErrorResponse"
+                        }
+                    }
+                }
+            }
+        },
+        "/events/report": {
+            "post": {
+                "consumes": [
+                    "multipart/form-data"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "member"
+                ],
+                "summary": "Создать отчет дарения",
+                "parameters": [
+                    {
+                        "type": "string",
+                        "description": "Название игры",
+                        "name": "game_name",
+                        "in": "formData",
+                        "required": true
+                    },
+                    {
+                        "type": "integer",
+                        "description": "Тип подарка (0 - Steam, 1 - Key, 2 - другое)",
+                        "name": "gift_type",
+                        "in": "formData",
+                        "required": true
+                    },
+                    {
+                        "type": "file",
+                        "description": "Изображение подарка",
+                        "name": "gift_image",
+                        "in": "formData",
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/secret-santa_internal_pkg_types.StandardResponse-secret-santa_internal_pkg_types_GiftReportDomain"
+                        }
+                    },
+                    "400": {
+                        "description": "Bad Request",
+                        "schema": {
+                            "$ref": "#/definitions/secret-santa_internal_pkg_types.ErrorResponse"
+                        }
+                    },
+                    "404": {
+                        "description": "Not Found",
+                        "schema": {
+                            "$ref": "#/definitions/secret-santa_internal_pkg_types.ErrorResponse"
+                        }
+                    },
+                    "500": {
+                        "description": "Internal Server Error",
+                        "schema": {
+                            "$ref": "#/definitions/secret-santa_internal_pkg_types.ErrorResponse"
+                        }
+                    }
+                }
+            }
+        },
+        "/events/report/{report_id}/image": {
+            "get": {
+                "produces": [
+                    "application/octet-stream"
+                ],
+                "tags": [
+                    "member"
+                ],
+                "summary": "Получить изображение из отчета дарения",
+                "parameters": [
+                    {
+                        "type": "integer",
+                        "description": "ID отчета",
+                        "name": "report_id",
+                        "in": "path",
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "type": "file"
+                        }
+                    },
+                    "400": {
+                        "description": "Bad Request",
+                        "schema": {
+                            "$ref": "#/definitions/secret-santa_internal_pkg_types.ErrorResponse"
+                        }
+                    },
+                    "404": {
+                        "description": "Not Found",
+                        "schema": {
+                            "$ref": "#/definitions/secret-santa_internal_pkg_types.ErrorResponse"
+                        }
+                    },
+                    "500": {
+                        "description": "Internal Server Error",
+                        "schema": {
+                            "$ref": "#/definitions/secret-santa_internal_pkg_types.ErrorResponse"
+                        }
+                    }
+                }
+            }
+        },
+        "/events/shuffle": {
+            "post": {
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "event"
+                ],
+                "summary": "- Тасовка участников события",
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/secret-santa_internal_pkg_types.StandardResponse-secret-santa_internal_pkg_types_EventDomain"
+                        }
+                    },
+                    "400": {
+                        "description": "Bad Request",
+                        "schema": {
+                            "$ref": "#/definitions/secret-santa_internal_pkg_types.ErrorResponse"
+                        }
+                    },
+                    "404": {
+                        "description": "Not Found",
+                        "schema": {
+                            "$ref": "#/definitions/secret-santa_internal_pkg_types.ErrorResponse"
+                        }
+                    },
+                    "409": {
+                        "description": "Conflict",
+                        "schema": {
+                            "$ref": "#/definitions/secret-santa_internal_pkg_types.ErrorResponse"
+                        }
+                    },
+                    "500": {
+                        "description": "Internal Server Error",
+                        "schema": {
+                            "$ref": "#/definitions/secret-santa_internal_pkg_types.ErrorResponse"
+                        }
+                    }
+                }
+            }
+        },
+        "/events/{id}": {
+            "get": {
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "event"
+                ],
+                "summary": "- Получение события по id",
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/secret-santa_internal_pkg_types.EventDomain"
+                        }
+                    },
+                    "400": {
+                        "description": "Bad Request",
+                        "schema": {
+                            "$ref": "#/definitions/secret-santa_internal_pkg_types.ErrorResponse"
+                        }
+                    },
+                    "404": {
+                        "description": "Not Found",
+                        "schema": {
+                            "$ref": "#/definitions/secret-santa_internal_pkg_types.ErrorResponse"
+                        }
+                    },
+                    "500": {
+                        "description": "Internal Server Error",
+                        "schema": {
+                            "$ref": "#/definitions/secret-santa_internal_pkg_types.ErrorResponse"
+                        }
+                    }
+                }
+            },
+            "post": {
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "event"
+                ],
+                "summary": "- Обновление события",
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/secret-santa_internal_pkg_types.StandardResponse-secret-santa_internal_pkg_types_EventDomain"
+                        }
+                    },
+                    "400": {
+                        "description": "Bad Request",
+                        "schema": {
+                            "$ref": "#/definitions/secret-santa_internal_pkg_types.ErrorResponse"
+                        }
+                    },
+                    "404": {
+                        "description": "Not Found",
+                        "schema": {
+                            "$ref": "#/definitions/secret-santa_internal_pkg_types.ErrorResponse"
+                        }
+                    },
+                    "409": {
+                        "description": "Conflict",
+                        "schema": {
+                            "$ref": "#/definitions/secret-santa_internal_pkg_types.ErrorResponse"
+                        }
+                    },
+                    "500": {
+                        "description": "Internal Server Error",
+                        "schema": {
+                            "$ref": "#/definitions/secret-santa_internal_pkg_types.ErrorResponse"
+                        }
+                    }
+                }
+            },
+            "delete": {
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "event"
+                ],
+                "summary": "- Обновление события",
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/secret-santa_internal_pkg_types.StandardResponse-string"
+                        }
+                    },
+                    "400": {
+                        "description": "Bad Request",
+                        "schema": {
+                            "$ref": "#/definitions/secret-santa_internal_pkg_types.ErrorResponse"
+                        }
+                    },
+                    "404": {
+                        "description": "Not Found",
+                        "schema": {
+                            "$ref": "#/definitions/secret-santa_internal_pkg_types.ErrorResponse"
+                        }
+                    },
+                    "500": {
+                        "description": "Internal Server Error",
+                        "schema": {
+                            "$ref": "#/definitions/secret-santa_internal_pkg_types.ErrorResponse"
+                        }
+                    }
+                }
+            }
+        },
+        "/events/{id}/processing": {
+            "post": {
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "event"
+                ],
+                "summary": "- Закрытие регистрации и начало обработки события",
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/secret-santa_internal_pkg_types.StandardResponse-secret-santa_internal_pkg_types_EventDomain"
+                        }
+                    },
+                    "400": {
+                        "description": "Bad Request",
+                        "schema": {
+                            "$ref": "#/definitions/secret-santa_internal_pkg_types.ErrorResponse"
+                        }
+                    },
+                    "404": {
+                        "description": "Not Found",
+                        "schema": {
+                            "$ref": "#/definitions/secret-santa_internal_pkg_types.ErrorResponse"
+                        }
+                    },
+                    "409": {
+                        "description": "Conflict",
+                        "schema": {
+                            "$ref": "#/definitions/secret-santa_internal_pkg_types.ErrorResponse"
+                        }
+                    },
+                    "500": {
+                        "description": "Internal Server Error",
+                        "schema": {
+                            "$ref": "#/definitions/secret-santa_internal_pkg_types.ErrorResponse"
+                        }
+                    }
+                }
+            }
+        },
+        "/events/{id}/region": {
+            "post": {
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "region_pair"
+                ],
+                "summary": "- Создание пары регионов события",
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/secret-santa_internal_pkg_types.StandardResponse-secret-santa_internal_pkg_types_EventRegionPairPublicDomain"
+                        }
+                    },
+                    "400": {
+                        "description": "Bad Request",
+                        "schema": {
+                            "$ref": "#/definitions/secret-santa_internal_pkg_types.ErrorResponse"
+                        }
+                    },
+                    "404": {
+                        "description": "Not Found",
+                        "schema": {
+                            "$ref": "#/definitions/secret-santa_internal_pkg_types.ErrorResponse"
+                        }
+                    },
+                    "409": {
+                        "description": "Conflict",
+                        "schema": {
+                            "$ref": "#/definitions/secret-santa_internal_pkg_types.ErrorResponse"
+                        }
+                    },
+                    "500": {
+                        "description": "Internal Server Error",
+                        "schema": {
+                            "$ref": "#/definitions/secret-santa_internal_pkg_types.ErrorResponse"
+                        }
+                    }
+                }
+            }
+        },
+        "/events/{id}/region/{region_pair_id}": {
+            "post": {
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "region_pair"
+                ],
+                "summary": "- Обновление пары регионов события",
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/secret-santa_internal_pkg_types.StandardResponse-secret-santa_internal_pkg_types_EventRegionPairPublicDomain"
+                        }
+                    },
+                    "400": {
+                        "description": "Bad Request",
+                        "schema": {
+                            "$ref": "#/definitions/secret-santa_internal_pkg_types.ErrorResponse"
+                        }
+                    },
+                    "404": {
+                        "description": "Not Found",
+                        "schema": {
+                            "$ref": "#/definitions/secret-santa_internal_pkg_types.ErrorResponse"
+                        }
+                    },
+                    "409": {
+                        "description": "Conflict",
+                        "schema": {
+                            "$ref": "#/definitions/secret-santa_internal_pkg_types.ErrorResponse"
+                        }
+                    },
+                    "500": {
+                        "description": "Internal Server Error",
+                        "schema": {
+                            "$ref": "#/definitions/secret-santa_internal_pkg_types.ErrorResponse"
+                        }
+                    }
+                }
+            },
+            "delete": {
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "region_pair"
+                ],
+                "summary": "- Удаление пары регионов события",
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/secret-santa_internal_pkg_types.StandardResponse-string"
+                        }
+                    },
+                    "400": {
+                        "description": "Bad Request",
+                        "schema": {
+                            "$ref": "#/definitions/secret-santa_internal_pkg_types.ErrorResponse"
+                        }
+                    },
+                    "404": {
+                        "description": "Not Found",
+                        "schema": {
+                            "$ref": "#/definitions/secret-santa_internal_pkg_types.ErrorResponse"
+                        }
+                    },
+                    "409": {
+                        "description": "Conflict",
+                        "schema": {
+                            "$ref": "#/definitions/secret-santa_internal_pkg_types.ErrorResponse"
+                        }
+                    },
+                    "500": {
+                        "description": "Internal Server Error",
+                        "schema": {
+                            "$ref": "#/definitions/secret-santa_internal_pkg_types.ErrorResponse"
+                        }
+                    }
+                }
+            }
+        },
+        "/events/{id}/registration": {
+            "post": {
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "event"
+                ],
+                "summary": "- Открытие регистрации события",
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/secret-santa_internal_pkg_types.StandardResponse-secret-santa_internal_pkg_types_EventDomain"
+                        }
+                    },
+                    "400": {
+                        "description": "Bad Request",
+                        "schema": {
+                            "$ref": "#/definitions/secret-santa_internal_pkg_types.ErrorResponse"
+                        }
+                    },
+                    "404": {
+                        "description": "Not Found",
+                        "schema": {
+                            "$ref": "#/definitions/secret-santa_internal_pkg_types.ErrorResponse"
+                        }
+                    },
+                    "409": {
+                        "description": "Conflict",
+                        "schema": {
+                            "$ref": "#/definitions/secret-santa_internal_pkg_types.ErrorResponse"
+                        }
+                    },
+                    "500": {
+                        "description": "Internal Server Error",
+                        "schema": {
+                            "$ref": "#/definitions/secret-santa_internal_pkg_types.ErrorResponse"
+                        }
+                    }
+                }
+            }
+        },
+        "/events/{id}/reset": {
+            "post": {
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "event"
+                ],
+                "summary": "- Сброс статус события",
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/secret-santa_internal_pkg_types.StandardResponse-secret-santa_internal_pkg_types_EventDomain"
+                        }
+                    },
+                    "400": {
+                        "description": "Bad Request",
+                        "schema": {
+                            "$ref": "#/definitions/secret-santa_internal_pkg_types.ErrorResponse"
+                        }
+                    },
+                    "404": {
+                        "description": "Not Found",
+                        "schema": {
+                            "$ref": "#/definitions/secret-santa_internal_pkg_types.ErrorResponse"
+                        }
+                    },
+                    "409": {
+                        "description": "Conflict",
+                        "schema": {
+                            "$ref": "#/definitions/secret-santa_internal_pkg_types.ErrorResponse"
+                        }
+                    },
+                    "500": {
+                        "description": "Internal Server Error",
+                        "schema": {
+                            "$ref": "#/definitions/secret-santa_internal_pkg_types.ErrorResponse"
+                        }
+                    }
+                }
+            }
+        },
+        "/events/{id}/start": {
+            "post": {
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "event"
+                ],
+                "summary": "- Запуск события",
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/secret-santa_internal_pkg_types.StandardResponse-secret-santa_internal_pkg_types_EventDomain"
+                        }
+                    },
+                    "400": {
+                        "description": "Bad Request",
+                        "schema": {
+                            "$ref": "#/definitions/secret-santa_internal_pkg_types.ErrorResponse"
+                        }
+                    },
+                    "404": {
+                        "description": "Not Found",
+                        "schema": {
+                            "$ref": "#/definitions/secret-santa_internal_pkg_types.ErrorResponse"
+                        }
+                    },
+                    "409": {
+                        "description": "Conflict",
+                        "schema": {
+                            "$ref": "#/definitions/secret-santa_internal_pkg_types.ErrorResponse"
+                        }
+                    },
+                    "500": {
+                        "description": "Internal Server Error",
+                        "schema": {
+                            "$ref": "#/definitions/secret-santa_internal_pkg_types.ErrorResponse"
+                        }
+                    }
+                }
+            }
+        },
+        "/events/{id}/stop": {
+            "post": {
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "event"
+                ],
+                "summary": "- Завершение события",
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/secret-santa_internal_pkg_types.StandardResponse-secret-santa_internal_pkg_types_EventDomain"
+                        }
+                    },
+                    "400": {
+                        "description": "Bad Request",
+                        "schema": {
+                            "$ref": "#/definitions/secret-santa_internal_pkg_types.ErrorResponse"
+                        }
+                    },
+                    "404": {
+                        "description": "Not Found",
+                        "schema": {
+                            "$ref": "#/definitions/secret-santa_internal_pkg_types.ErrorResponse"
+                        }
+                    },
+                    "409": {
+                        "description": "Conflict",
+                        "schema": {
+                            "$ref": "#/definitions/secret-santa_internal_pkg_types.ErrorResponse"
+                        }
+                    },
+                    "500": {
+                        "description": "Internal Server Error",
+                        "schema": {
+                            "$ref": "#/definitions/secret-santa_internal_pkg_types.ErrorResponse"
+                        }
+                    }
+                }
+            }
+        },
+        "/login": {
+            "post": {
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "user"
+                ],
+                "summary": "- Аутентификация пользователя",
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/secret-santa_internal_pkg_types.StandardResponse-secret-santa_internal_pkg_types_UserSelfDomain"
+                        }
+                    },
+                    "400": {
+                        "description": "Bad Request",
+                        "schema": {
+                            "$ref": "#/definitions/secret-santa_internal_pkg_types.ErrorResponse"
+                        }
+                    },
+                    "404": {
+                        "description": "Not Found",
+                        "schema": {
+                            "$ref": "#/definitions/secret-santa_internal_pkg_types.ErrorResponse"
+                        }
+                    },
+                    "500": {
+                        "description": "Internal Server Error",
+                        "schema": {
+                            "$ref": "#/definitions/secret-santa_internal_pkg_types.ErrorResponse"
+                        }
+                    }
+                }
+            }
+        },
+        "/regions": {
+            "get": {
+                "consumes": [
+                    "application/json"
+                ],
+                "tags": [
+                    "region"
+                ],
+                "summary": "- Получение списка регионов",
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/secret-santa_internal_pkg_types.ListResponse-secret-santa_internal_pkg_types_RegionDomain"
+                        }
+                    },
+                    "400": {
+                        "description": "Bad Request",
+                        "schema": {
+                            "$ref": "#/definitions/secret-santa_internal_pkg_types.ErrorResponse"
+                        }
+                    },
+                    "500": {
+                        "description": "Internal Server Error",
+                        "schema": {
+                            "$ref": "#/definitions/secret-santa_internal_pkg_types.ErrorResponse"
+                        }
+                    }
+                }
+            },
+            "post": {
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "region"
+                ],
+                "summary": "- Создание региона",
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/secret-santa_internal_pkg_types.StandardResponse-secret-santa_internal_pkg_types_RegionDomain"
+                        }
+                    },
+                    "400": {
+                        "description": "Bad Request",
+                        "schema": {
+                            "$ref": "#/definitions/secret-santa_internal_pkg_types.ErrorResponse"
+                        }
+                    },
+                    "409": {
+                        "description": "Conflict",
+                        "schema": {
+                            "$ref": "#/definitions/secret-santa_internal_pkg_types.ErrorResponse"
+                        }
+                    },
+                    "500": {
+                        "description": "Internal Server Error",
+                        "schema": {
+                            "$ref": "#/definitions/secret-santa_internal_pkg_types.ErrorResponse"
+                        }
+                    }
+                }
+            }
+        },
+        "/regions/{id}": {
+            "get": {
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "region"
+                ],
+                "summary": "- Получение региона по id",
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/secret-santa_internal_pkg_types.RegionDomain"
+                        }
+                    },
+                    "400": {
+                        "description": "Bad Request",
+                        "schema": {
+                            "$ref": "#/definitions/secret-santa_internal_pkg_types.ErrorResponse"
+                        }
+                    },
+                    "404": {
+                        "description": "Not Found",
+                        "schema": {
+                            "$ref": "#/definitions/secret-santa_internal_pkg_types.ErrorResponse"
+                        }
+                    },
+                    "500": {
+                        "description": "Internal Server Error",
+                        "schema": {
+                            "$ref": "#/definitions/secret-santa_internal_pkg_types.ErrorResponse"
+                        }
+                    }
+                }
+            },
+            "post": {
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "region"
+                ],
+                "summary": "- Обновление региона",
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/secret-santa_internal_pkg_types.StandardResponse-secret-santa_internal_pkg_types_RegionDomain"
+                        }
+                    },
+                    "400": {
+                        "description": "Bad Request",
+                        "schema": {
+                            "$ref": "#/definitions/secret-santa_internal_pkg_types.ErrorResponse"
+                        }
+                    },
+                    "404": {
+                        "description": "Not Found",
+                        "schema": {
+                            "$ref": "#/definitions/secret-santa_internal_pkg_types.ErrorResponse"
+                        }
+                    },
+                    "409": {
+                        "description": "Conflict",
+                        "schema": {
+                            "$ref": "#/definitions/secret-santa_internal_pkg_types.ErrorResponse"
+                        }
+                    },
+                    "500": {
+                        "description": "Internal Server Error",
+                        "schema": {
+                            "$ref": "#/definitions/secret-santa_internal_pkg_types.ErrorResponse"
+                        }
+                    }
+                }
+            },
+            "delete": {
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "region"
+                ],
+                "summary": "- Удаление региона",
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/secret-santa_internal_pkg_types.StandardResponse-string"
+                        }
+                    },
+                    "400": {
+                        "description": "Bad Request",
+                        "schema": {
+                            "$ref": "#/definitions/secret-santa_internal_pkg_types.ErrorResponse"
+                        }
+                    },
+                    "404": {
+                        "description": "Not Found",
+                        "schema": {
+                            "$ref": "#/definitions/secret-santa_internal_pkg_types.ErrorResponse"
+                        }
+                    },
+                    "500": {
+                        "description": "Internal Server Error",
+                        "schema": {
+                            "$ref": "#/definitions/secret-santa_internal_pkg_types.ErrorResponse"
+                        }
+                    }
+                }
+            }
+        },
+        "/registration": {
+            "post": {
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "user"
+                ],
+                "summary": "- Регистрация пользователя",
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/secret-santa_internal_pkg_types.StandardResponse-string"
+                        }
+                    },
+                    "400": {
+                        "description": "Bad Request",
+                        "schema": {
+                            "$ref": "#/definitions/secret-santa_internal_pkg_types.ErrorResponse"
+                        }
+                    },
+                    "404": {
+                        "description": "Not Found",
+                        "schema": {
+                            "$ref": "#/definitions/secret-santa_internal_pkg_types.ErrorResponse"
+                        }
+                    },
+                    "500": {
+                        "description": "Internal Server Error",
+                        "schema": {
+                            "$ref": "#/definitions/secret-santa_internal_pkg_types.ErrorResponse"
+                        }
+                    }
+                }
+            }
+        },
+        "/user/password": {
+            "post": {
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "user"
+                ],
+                "summary": "- Обновление пароля пользователя",
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/secret-santa_internal_pkg_types.StandardResponse-secret-santa_internal_pkg_types_UserSelfDomain"
+                        }
+                    },
+                    "400": {
+                        "description": "Bad Request",
+                        "schema": {
+                            "$ref": "#/definitions/secret-santa_internal_pkg_types.ErrorResponse"
+                        }
+                    },
+                    "404": {
+                        "description": "Not Found",
+                        "schema": {
+                            "$ref": "#/definitions/secret-santa_internal_pkg_types.ErrorResponse"
+                        }
+                    },
+                    "500": {
+                        "description": "Internal Server Error",
+                        "schema": {
+                            "$ref": "#/definitions/secret-santa_internal_pkg_types.ErrorResponse"
+                        }
+                    }
+                }
+            }
+        },
+        "/user/profile": {
+            "post": {
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "user"
+                ],
+                "summary": "- Обновление профиля пользователя",
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/secret-santa_internal_pkg_types.StandardResponse-secret-santa_internal_pkg_types_UserSelfDomain"
+                        }
+                    },
+                    "400": {
+                        "description": "Bad Request",
+                        "schema": {
+                            "$ref": "#/definitions/secret-santa_internal_pkg_types.ErrorResponse"
+                        }
+                    },
+                    "404": {
+                        "description": "Not Found",
+                        "schema": {
+                            "$ref": "#/definitions/secret-santa_internal_pkg_types.ErrorResponse"
+                        }
+                    },
+                    "500": {
+                        "description": "Internal Server Error",
+                        "schema": {
+                            "$ref": "#/definitions/secret-santa_internal_pkg_types.ErrorResponse"
+                        }
+                    }
+                }
+            }
+        },
+        "/user/steam": {
+            "post": {
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "user"
+                ],
+                "summary": "- Подключение steam пользователя",
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/secret-santa_internal_pkg_types.StandardResponse-secret-santa_internal_pkg_types_UserSelfDomain"
+                        }
+                    },
+                    "400": {
+                        "description": "Bad Request",
+                        "schema": {
+                            "$ref": "#/definitions/secret-santa_internal_pkg_types.ErrorResponse"
+                        }
+                    },
+                    "404": {
+                        "description": "Not Found",
+                        "schema": {
+                            "$ref": "#/definitions/secret-santa_internal_pkg_types.ErrorResponse"
+                        }
+                    },
+                    "500": {
+                        "description": "Internal Server Error",
+                        "schema": {
+                            "$ref": "#/definitions/secret-santa_internal_pkg_types.ErrorResponse"
+                        }
+                    }
+                }
+            }
+        },
+        "/user/tg": {
+            "post": {
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "user"
+                ],
+                "summary": "- Callback функция подключение телеграм пользователя",
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/secret-santa_internal_pkg_types.StandardResponse-secret-santa_internal_pkg_types_UserSelfDomain"
+                        }
+                    },
+                    "400": {
+                        "description": "Bad Request",
+                        "schema": {
+                            "$ref": "#/definitions/secret-santa_internal_pkg_types.ErrorResponse"
+                        }
+                    },
+                    "404": {
+                        "description": "Not Found",
+                        "schema": {
+                            "$ref": "#/definitions/secret-santa_internal_pkg_types.ErrorResponse"
+                        }
+                    },
+                    "500": {
+                        "description": "Internal Server Error",
+                        "schema": {
+                            "$ref": "#/definitions/secret-santa_internal_pkg_types.ErrorResponse"
+                        }
+                    }
+                }
+            }
+        },
+        "/user/tg/remove": {
+            "post": {
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "user"
+                ],
+                "summary": "- Функция отвязки телеграм пользователя",
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/secret-santa_internal_pkg_types.StandardResponse-secret-santa_internal_pkg_types_UserSelfDomain"
+                        }
+                    },
+                    "400": {
+                        "description": "Bad Request",
+                        "schema": {
+                            "$ref": "#/definitions/secret-santa_internal_pkg_types.ErrorResponse"
+                        }
+                    },
+                    "404": {
+                        "description": "Not Found",
+                        "schema": {
+                            "$ref": "#/definitions/secret-santa_internal_pkg_types.ErrorResponse"
+                        }
+                    },
+                    "500": {
+                        "description": "Internal Server Error",
+                        "schema": {
+                            "$ref": "#/definitions/secret-santa_internal_pkg_types.ErrorResponse"
+                        }
+                    }
+                }
+            }
+        },
+        "/user/{id}/role": {
+            "post": {
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "user"
+                ],
+                "summary": "- Обновление роли пользователя админом",
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/secret-santa_internal_pkg_types.StandardResponse-secret-santa_internal_pkg_types_UserStaffDomain"
+                        }
+                    },
+                    "400": {
+                        "description": "Bad Request",
+                        "schema": {
+                            "$ref": "#/definitions/secret-santa_internal_pkg_types.ErrorResponse"
+                        }
+                    },
+                    "404": {
+                        "description": "Not Found",
+                        "schema": {
+                            "$ref": "#/definitions/secret-santa_internal_pkg_types.ErrorResponse"
+                        }
+                    },
+                    "500": {
+                        "description": "Internal Server Error",
+                        "schema": {
+                            "$ref": "#/definitions/secret-santa_internal_pkg_types.ErrorResponse"
+                        }
+                    }
+                }
+            }
+        },
+        "/users": {
+            "get": {
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "user"
+                ],
+                "summary": "- Получение списка пользователей",
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/secret-santa_internal_pkg_types.ListResponse-secret-santa_internal_pkg_types_UserStaffDomain"
+                        }
+                    },
+                    "400": {
+                        "description": "Bad Request",
+                        "schema": {
+                            "$ref": "#/definitions/secret-santa_internal_pkg_types.ErrorResponse"
+                        }
+                    },
+                    "500": {
+                        "description": "Internal Server Error",
+                        "schema": {
+                            "$ref": "#/definitions/secret-santa_internal_pkg_types.ErrorResponse"
+                        }
+                    }
+                }
+            }
+        },
+        "/users/me": {
+            "get": {
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "user"
+                ],
+                "summary": "- Получение текущего пользователя",
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/secret-santa_internal_pkg_types.UserSelfDomain"
+                        }
+                    },
+                    "400": {
+                        "description": "Bad Request",
+                        "schema": {
+                            "$ref": "#/definitions/secret-santa_internal_pkg_types.ErrorResponse"
+                        }
+                    },
+                    "404": {
+                        "description": "Not Found",
+                        "schema": {
+                            "$ref": "#/definitions/secret-santa_internal_pkg_types.ErrorResponse"
+                        }
+                    },
+                    "500": {
+                        "description": "Internal Server Error",
+                        "schema": {
+                            "$ref": "#/definitions/secret-santa_internal_pkg_types.ErrorResponse"
+                        }
+                    }
+                }
+            }
+        },
+        "/users/{id}": {
+            "get": {
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "user"
+                ],
+                "summary": "- Получение пользователя по id",
+                "parameters": [
+                    {
+                        "type": "integer",
+                        "description": "ID пользователя",
+                        "name": "id",
+                        "in": "path",
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/secret-santa_internal_pkg_types.UserStaffDomain"
+                        }
+                    },
+                    "400": {
+                        "description": "Bad Request",
+                        "schema": {
+                            "$ref": "#/definitions/secret-santa_internal_pkg_types.ErrorResponse"
+                        }
+                    },
+                    "404": {
+                        "description": "Not Found",
+                        "schema": {
+                            "$ref": "#/definitions/secret-santa_internal_pkg_types.ErrorResponse"
+                        }
+                    },
+                    "500": {
+                        "description": "Internal Server Error",
+                        "schema": {
+                            "$ref": "#/definitions/secret-santa_internal_pkg_types.ErrorResponse"
+                        }
+                    }
+                }
+            }
+        }
+    },
+    "definitions": {
+        "secret-santa_internal_pkg_types.ErrorResponse": {
+            "type": "object",
+            "properties": {
+                "app_error_code": {
+                    "type": "string"
+                },
+                "message": {
+                    "type": "string"
+                }
+            }
+        },
+        "secret-santa_internal_pkg_types.EventDomain": {
+            "type": "object",
+            "properties": {
+                "capacity": {
+                    "type": "integer"
+                },
+                "description": {
+                    "type": "string"
+                },
+                "id": {
+                    "type": "integer"
+                },
+                "members": {
+                    "description": "Все участники события",
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/secret-santa_internal_pkg_types.EventMemberDomain"
+                    }
+                },
+                "members_count": {
+                    "type": "integer"
+                },
+                "name": {
+                    "type": "string"
+                },
+                "region_pairs": {
+                    "description": "Полная информация о составленных парах регионов, включая пары участников зависящих от пары региона",
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/secret-santa_internal_pkg_types.EventRegionPairDomain"
+                    }
+                },
+                "status": {
+                    "type": "integer"
+                },
+                "status_label": {
+                    "type": "string"
+                }
+            }
+        },
+        "secret-santa_internal_pkg_types.EventMemberDomain": {
+            "type": "object",
+            "properties": {
+                "description": {
+                    "type": "string"
+                },
+                "id": {
+                    "type": "integer"
+                },
+                "status": {
+                    "type": "integer"
+                },
+                "status_label": {
+                    "type": "string"
+                },
+                "user": {
+                    "$ref": "#/definitions/secret-santa_internal_pkg_types.UserDomain"
+                }
+            }
+        },
+        "secret-santa_internal_pkg_types.EventMemberInPairDomain": {
+            "type": "object",
+            "properties": {
+                "id": {
+                    "type": "integer"
+                },
+                "region": {
+                    "$ref": "#/definitions/secret-santa_internal_pkg_types.RegionDomain"
+                },
+                "status": {
+                    "type": "integer"
+                },
+                "status_label": {
+                    "type": "string"
+                },
+                "user_id": {
+                    "type": "integer"
+                },
+                "user_name": {
+                    "type": "string"
+                }
+            }
+        },
+        "secret-santa_internal_pkg_types.EventMemberPairDomain": {
+            "type": "object",
+            "properties": {
+                "id": {
+                    "type": "integer"
+                },
+                "member_giver": {
+                    "$ref": "#/definitions/secret-santa_internal_pkg_types.EventMemberInPairDomain"
+                },
+                "member_receiver": {
+                    "$ref": "#/definitions/secret-santa_internal_pkg_types.EventMemberInPairDomain"
+                },
+                "reports": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/secret-santa_internal_pkg_types.GiftReportDomain"
+                    }
+                },
+                "status": {
+                    "type": "integer"
+                },
+                "status_label": {
+                    "type": "string"
+                }
+            }
+        },
+        "secret-santa_internal_pkg_types.EventMemberShortDomain": {
+            "type": "object",
+            "properties": {
+                "description": {
+                    "type": "string"
+                },
+                "id": {
+                    "type": "integer"
+                },
+                "status": {
+                    "type": "integer"
+                },
+                "status_label": {
+                    "type": "string"
+                }
+            }
+        },
+        "secret-santa_internal_pkg_types.EventPublicDomain": {
+            "type": "object",
+            "properties": {
+                "capacity": {
+                    "type": "integer"
+                },
+                "description": {
+                    "type": "string"
+                },
+                "id": {
+                    "type": "integer"
+                },
+                "members_count": {
+                    "type": "integer"
+                },
+                "name": {
+                    "type": "string"
+                },
+                "region_pairs": {
+                    "description": "Публичная информация о составленных парах регионов для события",
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/secret-santa_internal_pkg_types.EventRegionPairPublicDomain"
+                    }
+                },
+                "status": {
+                    "type": "integer"
+                },
+                "status_label": {
+                    "type": "string"
+                }
+            }
+        },
+        "secret-santa_internal_pkg_types.EventRegionPairDomain": {
+            "type": "object",
+            "properties": {
+                "budget": {
+                    "type": "integer"
+                },
+                "id": {
+                    "type": "integer"
+                },
+                "member_pairs": {
+                    "description": "Пары участников этой пары регионов",
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/secret-santa_internal_pkg_types.EventMemberPairDomain"
+                    }
+                },
+                "region_giver": {
+                    "$ref": "#/definitions/secret-santa_internal_pkg_types.RegionDomain"
+                },
+                "region_receiver": {
+                    "$ref": "#/definitions/secret-santa_internal_pkg_types.RegionDomain"
+                }
+            }
+        },
+        "secret-santa_internal_pkg_types.EventRegionPairPublicDomain": {
+            "type": "object",
+            "properties": {
+                "budget": {
+                    "type": "integer"
+                },
+                "id": {
+                    "type": "integer"
+                },
+                "region_giver": {
+                    "$ref": "#/definitions/secret-santa_internal_pkg_types.RegionDomain"
+                },
+                "region_receiver": {
+                    "$ref": "#/definitions/secret-santa_internal_pkg_types.RegionDomain"
+                }
+            }
+        },
+        "secret-santa_internal_pkg_types.EventShortDomain": {
+            "type": "object",
+            "properties": {
+                "capacity": {
+                    "type": "integer"
+                },
+                "description": {
+                    "type": "string"
+                },
+                "id": {
+                    "type": "integer"
+                },
+                "members_count": {
+                    "type": "integer"
+                },
+                "name": {
+                    "type": "string"
+                },
+                "status": {
+                    "type": "integer"
+                },
+                "status_label": {
+                    "type": "string"
+                }
+            }
+        },
+        "secret-santa_internal_pkg_types.GiftReportDomain": {
+            "type": "object",
+            "properties": {
+                "game_name": {
+                    "type": "string"
+                },
+                "gift_image_path": {
+                    "type": "string"
+                },
+                "gift_type": {
+                    "type": "integer"
+                },
+                "gift_type_label": {
+                    "type": "string"
+                },
+                "id": {
+                    "type": "integer"
+                },
+                "status": {
+                    "type": "integer"
+                },
+                "status_label": {
+                    "type": "string"
+                }
+            }
+        },
+        "secret-santa_internal_pkg_types.GrandPairDomain": {
+            "type": "object",
+            "properties": {
+                "id": {
+                    "type": "integer"
+                },
+                "reports": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/secret-santa_internal_pkg_types.GrandReportDomain"
+                    }
+                },
+                "status": {
+                    "type": "integer"
+                },
+                "status_label": {
+                    "type": "string"
+                }
+            }
+        },
+        "secret-santa_internal_pkg_types.GrandReportDomain": {
+            "type": "object",
+            "properties": {
+                "gift_type": {
+                    "type": "integer"
+                },
+                "gift_type_label": {
+                    "type": "string"
+                },
+                "id": {
+                    "type": "integer"
+                },
+                "status": {
+                    "type": "integer"
+                },
+                "status_label": {
+                    "type": "string"
+                }
+            }
+        },
+        "secret-santa_internal_pkg_types.ListResponse-secret-santa_internal_pkg_types_EventShortDomain": {
+            "type": "object",
+            "properties": {
+                "list": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/secret-santa_internal_pkg_types.EventShortDomain"
+                    }
+                },
+                "pagination": {
+                    "$ref": "#/definitions/secret-santa_internal_pkg_types.Pagination"
+                }
+            }
+        },
+        "secret-santa_internal_pkg_types.ListResponse-secret-santa_internal_pkg_types_RegionDomain": {
+            "type": "object",
+            "properties": {
+                "list": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/secret-santa_internal_pkg_types.RegionDomain"
+                    }
+                },
+                "pagination": {
+                    "$ref": "#/definitions/secret-santa_internal_pkg_types.Pagination"
+                }
+            }
+        },
+        "secret-santa_internal_pkg_types.ListResponse-secret-santa_internal_pkg_types_UserStaffDomain": {
+            "type": "object",
+            "properties": {
+                "list": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/secret-santa_internal_pkg_types.UserStaffDomain"
+                    }
+                },
+                "pagination": {
+                    "$ref": "#/definitions/secret-santa_internal_pkg_types.Pagination"
+                }
+            }
+        },
+        "secret-santa_internal_pkg_types.Pagination": {
+            "type": "object",
+            "properties": {
+                "current_page": {
+                    "type": "integer"
+                },
+                "size": {
+                    "type": "integer"
+                },
+                "total_pages": {
+                    "type": "number"
+                }
+            }
+        },
+        "secret-santa_internal_pkg_types.ParticipationDomain": {
+            "type": "object",
+            "properties": {
+                "grand": {
+                    "$ref": "#/definitions/secret-santa_internal_pkg_types.UserGrandDomain"
+                },
+                "grand_pair": {
+                    "$ref": "#/definitions/secret-santa_internal_pkg_types.GrandPairDomain"
+                },
+                "member": {
+                    "$ref": "#/definitions/secret-santa_internal_pkg_types.EventMemberShortDomain"
+                },
+                "santa_pair": {
+                    "$ref": "#/definitions/secret-santa_internal_pkg_types.SantaPairDomain"
+                }
+            }
+        },
+        "secret-santa_internal_pkg_types.RegionDomain": {
+            "type": "object",
+            "properties": {
+                "currency": {
+                    "type": "string"
+                },
+                "description": {
+                    "type": "string"
+                },
+                "id": {
+                    "type": "integer"
+                },
+                "name": {
+                    "type": "string"
+                }
+            }
+        },
+        "secret-santa_internal_pkg_types.SantaPairDomain": {
+            "type": "object",
+            "properties": {
+                "budget": {
+                    "type": "integer"
+                },
+                "id": {
+                    "type": "integer"
+                },
+                "reports": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/secret-santa_internal_pkg_types.GiftReportDomain"
+                    }
+                },
+                "status": {
+                    "type": "integer"
+                },
+                "status_label": {
+                    "type": "string"
+                }
+            }
+        },
+        "secret-santa_internal_pkg_types.StandardResponse-secret-santa_internal_pkg_types_EventDomain": {
+            "type": "object",
+            "properties": {
+                "details": {
+                    "$ref": "#/definitions/secret-santa_internal_pkg_types.EventDomain"
+                },
+                "message": {
+                    "type": "string"
+                }
+            }
+        },
+        "secret-santa_internal_pkg_types.StandardResponse-secret-santa_internal_pkg_types_EventMemberDomain": {
+            "type": "object",
+            "properties": {
+                "details": {
+                    "$ref": "#/definitions/secret-santa_internal_pkg_types.EventMemberDomain"
+                },
+                "message": {
+                    "type": "string"
+                }
+            }
+        },
+        "secret-santa_internal_pkg_types.StandardResponse-secret-santa_internal_pkg_types_EventRegionPairPublicDomain": {
+            "type": "object",
+            "properties": {
+                "details": {
+                    "$ref": "#/definitions/secret-santa_internal_pkg_types.EventRegionPairPublicDomain"
+                },
+                "message": {
+                    "type": "string"
+                }
+            }
+        },
+        "secret-santa_internal_pkg_types.StandardResponse-secret-santa_internal_pkg_types_EventShortDomain": {
+            "type": "object",
+            "properties": {
+                "details": {
+                    "$ref": "#/definitions/secret-santa_internal_pkg_types.EventShortDomain"
+                },
+                "message": {
+                    "type": "string"
+                }
+            }
+        },
+        "secret-santa_internal_pkg_types.StandardResponse-secret-santa_internal_pkg_types_GiftReportDomain": {
+            "type": "object",
+            "properties": {
+                "details": {
+                    "$ref": "#/definitions/secret-santa_internal_pkg_types.GiftReportDomain"
+                },
+                "message": {
+                    "type": "string"
+                }
+            }
+        },
+        "secret-santa_internal_pkg_types.StandardResponse-secret-santa_internal_pkg_types_RegionDomain": {
+            "type": "object",
+            "properties": {
+                "details": {
+                    "$ref": "#/definitions/secret-santa_internal_pkg_types.RegionDomain"
+                },
+                "message": {
+                    "type": "string"
+                }
+            }
+        },
+        "secret-santa_internal_pkg_types.StandardResponse-secret-santa_internal_pkg_types_UserSelfDomain": {
+            "type": "object",
+            "properties": {
+                "details": {
+                    "$ref": "#/definitions/secret-santa_internal_pkg_types.UserSelfDomain"
+                },
+                "message": {
+                    "type": "string"
+                }
+            }
+        },
+        "secret-santa_internal_pkg_types.StandardResponse-secret-santa_internal_pkg_types_UserStaffDomain": {
+            "type": "object",
+            "properties": {
+                "details": {
+                    "$ref": "#/definitions/secret-santa_internal_pkg_types.UserStaffDomain"
+                },
+                "message": {
+                    "type": "string"
+                }
+            }
+        },
+        "secret-santa_internal_pkg_types.StandardResponse-string": {
+            "type": "object",
+            "properties": {
+                "details": {
+                    "type": "string"
+                },
+                "message": {
+                    "type": "string"
+                }
+            }
+        },
+        "secret-santa_internal_pkg_types.UserDomain": {
+            "type": "object",
+            "properties": {
+                "id": {
+                    "type": "integer"
+                },
+                "name": {
+                    "type": "string"
+                },
+                "region": {
+                    "$ref": "#/definitions/secret-santa_internal_pkg_types.RegionDomain"
+                },
+                "role": {
+                    "type": "integer"
+                },
+                "role_label": {
+                    "type": "string"
+                },
+                "steam_link": {
+                    "type": "string"
+                },
+                "telegram": {
+                    "type": "boolean"
+                },
+                "wishes": {
+                    "type": "string"
+                }
+            }
+        },
+        "secret-santa_internal_pkg_types.UserGrandDomain": {
+            "type": "object",
+            "properties": {
+                "region": {
+                    "$ref": "#/definitions/secret-santa_internal_pkg_types.RegionDomain"
+                },
+                "status": {
+                    "type": "integer"
+                },
+                "status_label": {
+                    "type": "string"
+                },
+                "steam_link": {
+                    "description": "Id          uint         `json:\"id\"`",
+                    "type": "string"
+                },
+                "wishes": {
+                    "type": "string"
+                }
+            }
+        },
+        "secret-santa_internal_pkg_types.UserSantaDomain": {
+            "type": "object",
+            "properties": {
+                "event_id": {
+                    "type": "integer"
+                },
+                "participations": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/secret-santa_internal_pkg_types.ParticipationDomain"
+                    }
+                },
+                "user": {
+                    "$ref": "#/definitions/secret-santa_internal_pkg_types.UserDomain"
+                }
+            }
+        },
+        "secret-santa_internal_pkg_types.UserSelfDomain": {
+            "type": "object",
+            "properties": {
+                "email": {
+                    "type": "string"
+                },
+                "id": {
+                    "type": "integer"
+                },
+                "login": {
+                    "type": "string"
+                },
+                "name": {
+                    "type": "string"
+                },
+                "region": {
+                    "$ref": "#/definitions/secret-santa_internal_pkg_types.RegionDomain"
+                },
+                "role": {
+                    "type": "integer"
+                },
+                "role_label": {
+                    "type": "string"
+                },
+                "steam_link": {
+                    "type": "string"
+                },
+                "telegram": {
+                    "type": "boolean"
+                },
+                "wishes": {
+                    "type": "string"
+                }
+            }
+        },
+        "secret-santa_internal_pkg_types.UserStaffDomain": {
+            "type": "object",
+            "properties": {
+                "id": {
+                    "type": "integer"
+                },
+                "name": {
+                    "type": "string"
+                },
+                "region": {
+                    "$ref": "#/definitions/secret-santa_internal_pkg_types.RegionDomain"
+                },
+                "role": {
+                    "type": "integer"
+                },
+                "role_label": {
+                    "type": "string"
+                },
+                "steam_link": {
+                    "type": "string"
+                },
+                "telegram": {
+                    "type": "boolean"
+                },
+                "wishes": {
+                    "type": "string"
+                }
+            }
+        }
+    }
+}
